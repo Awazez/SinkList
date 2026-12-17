@@ -1,0 +1,13 @@
+.html(
+.append(
+.prepend(
+.after(
+.before(
+.replaceWith(
+.wrap(
+.wrapAll(
+.wrapInner(
+.insertAfter(
+.insertBefore(
+parseHTML(
+globalEval(

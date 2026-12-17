@@ -1,3 +1,0 @@
-(^|[^[:alnum:]_$.])eval[[:space:]]*\(
-new Function[[:space:]]*\(
-set(Timeout|Interval)[[:space:]]*\([[:space:]]*["'`]

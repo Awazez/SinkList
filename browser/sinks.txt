@@ -1,0 +1,17 @@
+.innerHTML
+.outerHTML
+insertAdjacentHTML
+setHTMLUnsafe
+createContextualFragment
+document.write(
+document.writeln(
+.srcdoc
+eval(
+new Function(
+importScripts(
+location.href
+location.assign(
+location.replace(
+window.open(
+addEventListener("message"
+window.onmessage
