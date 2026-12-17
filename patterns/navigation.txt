@@ -1,0 +1,4 @@
+location\.href[[:space:]]*=[^=]
+location[[:space:]]*=[^=]
+location\.(assign|replace)[[:space:]]*\(
+window\.open[[:space:]]*\(

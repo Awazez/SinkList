@@ -1,0 +1,80 @@
+rules:
+  - id: react-dangerouslysetinnerhtml-compiled
+    languages: [javascript]
+    severity: WARNING
+    message: React writes $X as HTML (compiled form of dangerouslySetInnerHTML).
+    patterns:
+      - pattern: "{..., dangerouslySetInnerHTML: {__html: $X}, ...}"
+      - pattern-not: '{..., dangerouslySetInnerHTML: {__html: "..."}, ...}'
+
+  - id: vue-v-html-compiled
+    languages: [javascript]
+    severity: WARNING
+    message: Vue writes $X as HTML (compiled form of v-html).
+    patterns:
+      - pattern: "{..., innerHTML: $X, ...}"
+      - pattern-not: '{..., innerHTML: "...", ...}'
+
+  - id: dom-html-write
+    languages: [javascript]
+    severity: WARNING
+    message: $X is written to the page as HTML.
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $X
+          - pattern: $EL.outerHTML = $X
+          - pattern: $EL.srcdoc = $X
+          - pattern: $EL.insertAdjacentHTML($POS, $X)
+          - pattern: $EL.setHTMLUnsafe($X)
+          - pattern: document.write($X)
+          - pattern: document.writeln($X)
+      - pattern-not: $EL.innerHTML = "..."
+      - pattern-not: $EL.outerHTML = "..."
+      - pattern-not: $EL.srcdoc = "..."
+      - pattern-not: $EL.insertAdjacentHTML($POS, "...")
+      - pattern-not: $EL.setHTMLUnsafe("...")
+      - pattern-not: document.write("...")
+      - pattern-not: document.writeln("...")
+
+  - id: code-execution
+    languages: [javascript]
+    severity: WARNING
+    message: $X is executed as code.
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: new Function(..., $X)
+      - pattern-not: eval("...")
+      - pattern-not: new Function(..., "...")
+
+  - id: navigation
+    languages: [javascript]
+    severity: INFO
+    message: The page navigates to $X.
+    patterns:
+      - pattern-either:
+          - pattern: location.href = $X
+          - pattern: $W.location.href = $X
+          - pattern: $W.location = $X
+          - pattern: location.assign($X)
+          - pattern: $W.location.assign($X)
+          - pattern: location.replace($X)
+          - pattern: $W.location.replace($X)
+          - pattern: window.open($X, ...)
+      - pattern-not: location.href = "..."
+      - pattern-not: $W.location.href = "..."
+      - pattern-not: $W.location = "..."
+      - pattern-not: location.assign("...")
+      - pattern-not: $W.location.assign("...")
+      - pattern-not: location.replace("...")
+      - pattern-not: $W.location.replace("...")
+      - pattern-not: window.open("...", ...)
+
+  - id: message-listener
+    languages: [javascript]
+    severity: INFO
+    message: The page listens to postMessage. Check that the handler verifies event.origin.
+    pattern-either:
+      - pattern: $W.addEventListener("message", ...)
+      - pattern: window.onmessage = $F
+      - pattern: self.onmessage = $F

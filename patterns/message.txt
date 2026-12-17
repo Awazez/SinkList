@@ -1,0 +1,2 @@
+addEventListener[[:space:]]*\([[:space:]]*["']message["']
+(window|self|globalThis)\.onmessage[[:space:]]*=[^=]

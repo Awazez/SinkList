@@ -1,0 +1,11 @@
+dangerouslySetInnerHTML
+\.innerHTML[[:space:]]*=[^=]
+\.outerHTML[[:space:]]*=[^=]
+(^|[^[:alnum:]_$])innerHTML[[:space:]]*:
+insertAdjacentHTML
+setHTMLUnsafe
+createContextualFragment
+document\.write(ln)?[[:space:]]*\(
+\.srcdoc[[:space:]]*=[^=]
+bypassSecurityTrust(Html|Script|Style|Url|ResourceUrl)
+\.html[[:space:]]*\([^)]

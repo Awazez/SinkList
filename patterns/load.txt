@@ -1,0 +1,3 @@
+\.src[[:space:]]*=[^=]
+importScripts[[:space:]]*\(
+import[[:space:]]*\([^"'`)]
