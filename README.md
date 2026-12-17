@@ -47,7 +47,7 @@ grep -rnF --exclude='vendor-*' -f react/sinks.txt bundles/
 For each hit, one question: where does the value come from?
 
 - A fixed string: nothing to control.
-- An escaped value (`<` replaced by `<`): closed.
+- An escaped value (`<` replaced by `\u003c`): closed.
 - A value sent by the server or read from the URL: a lead. Go up to its source.
 
 ## Add a sink
