@@ -12,11 +12,16 @@ One folder per framework, one file per folder, one sink per line.
 |---|---|
 | `browser/sinks.txt` | Every website: the sinks of the browser itself |
 | `react/sinks.txt` | React |
-| `vue/sinks.txt` | Vue |
+| `vue/sinks.txt` | Vue 2 and Vue 3 |
 | `angular/sinks.txt` | Angular |
+| `angularjs/sinks.txt` | AngularJS (1.x) |
 | `jquery/sinks.txt` | jQuery |
 
-Each line is written the way the sink appears in a bundle, not in the source code.
+Each line is written the way the sink appears in a bundle once Prettier has formatted it, not the way the developer wrote it. Vue's `v-html="x"` is compiled to `{ innerHTML: x }`, so the list holds `innerHTML:`.
+
+A line such as `.innerHTML =` keeps the writes and drops the reads.
+
+No list for Svelte: the compiler turns `{@html x}` into a call to an internal function, and the bundler shortens its name. There is no fixed word to search for.
 
 ## Use
 
@@ -48,3 +53,11 @@ For each hit, one question: where does the value come from?
 ## Add a sink
 
 One sink per line, in the form it takes in a bundle.
+
+## Sources
+
+- PortSwigger Web Security Academy, DOM-based vulnerabilities: https://portswigger.net/web-security/dom-based
+- MDN, Trusted Types API, injection sinks: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
+- Vue security guide: https://vuejs.org/guide/best-practices/security
+- Angular security guide: https://angular.dev/best-practices/security
+- React `dangerouslySetInnerHTML`: https://react.dev/reference/react-dom/components/common

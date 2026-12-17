@@ -1,0 +1,6 @@
+trustAsHtml
+trustAsJs
+trustAsCss
+trustAsUrl
+trustAsResourceUrl
+ng-bind-html

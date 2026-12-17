@@ -1,17 +1,36 @@
-.innerHTML
-.outerHTML
-insertAdjacentHTML
-setHTMLUnsafe
-createContextualFragment
+.innerHTML =
+.innerHTML +=
+.outerHTML =
+.insertAdjacentHTML(
+HTMLUnsafe(
 document.write(
 document.writeln(
-.srcdoc
+.srcdoc =
+.createContextualFragment(
+.parseFromString(
+execCommand("insertHTML"
 eval(
 new Function(
+setTimeout("
+setInterval("
+.setAttribute("on
+.setAttribute("srcdoc"
+.setAttribute("href"
+.setAttribute("src"
+.src =
 importScripts(
-location.href
+new Worker(
+new SharedWorker(
+serviceWorker.register(
+location =
+.href =
 location.assign(
 location.replace(
 window.open(
 addEventListener("message"
-window.onmessage
+window.onmessage =
+.postMessage(
+document.cookie =
+document.domain =
+new WebSocket(
+.setRequestHeader(

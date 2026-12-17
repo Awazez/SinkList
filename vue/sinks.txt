@@ -1,2 +1,4 @@
 innerHTML:
+"innerHTML":
+domProps
 v-html
