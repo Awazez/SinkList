@@ -6,13 +6,13 @@ A **sink** is a place in the code where a string becomes HTML, executed code or 
 
 ## Why this list
 
-Public rules are written for source code. A bundle is compiled code, and the same sink does not look the same in it:
+Most sink lists describe source code. A bundle is compiled code, and the same sink does not look the same in it:
 
 | Written by the developer | Found in the bundle |
 |---|---|
 | `<span dangerouslySetInnerHTML={{ __html: text }} />` | `n.jsx("span", { dangerouslySetInnerHTML: { __html: D.text } })` |
 
-On a real React application (226 application files), the public Semgrep rulesets `p/javascript`, `p/react` and `p/xss` returned 0 result. The rule in this repository returned 4.
+A pattern written for the left column finds nothing in a bundle. The patterns here are written for the right column.
 
 ## The sinks
 
@@ -73,8 +73,6 @@ A bare `.onmessage =` is left out on purpose: it also matches every WebSocket an
 
 Beautify the bundles first (`npx prettier --write "bundles/*.js"`): a minified file is one single line, and `grep` would print the whole file.
 
-### With grep
-
 Each file in `patterns/` holds one regular expression per line.
 
 ```
@@ -85,17 +83,6 @@ xargs -0 grep -nEf patterns/html.txt
 ```
 
 The `! -name` lines remove third party libraries. Add one per library of the target. Without them, React alone fills the result.
-
-### With Semgrep
-
-```
-semgrep scan --metrics=off --config semgrep/compiled-bundles.yml --exclude 'vendor-*' bundles/
-```
-
-Semgrep reads the structure of the code. Two things `grep` does not do:
-
-- It prints the whole expression, even on ten lines.
-- It drops fixed strings: `new Function("return this")` is matched by `grep`, not by the Semgrep rule.
 
 ## Read the results
 
