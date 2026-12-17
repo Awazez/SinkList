@@ -12,7 +12,7 @@ Most sink lists describe source code. A bundle is compiled code, and the same si
 |---|---|
 | `<span dangerouslySetInnerHTML={{ __html: text }} />` | `n.jsx("span", { dangerouslySetInnerHTML: { __html: D.text } })` |
 
-A pattern written for the left column finds nothing in a bundle. The patterns here are written for the right column.
+A tool that looks for the left form misses the right one. The patterns here are written for bundles and checked against real ones.
 
 ## The sinks
 
